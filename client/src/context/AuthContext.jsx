@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState } from 'react';
+import { supabase } from '../lib/supabase';
 import { api } from '../lib/api';
 
 const AuthContext = createContext();
@@ -8,17 +9,15 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true);
 
   const loadSession = async () => {
-    const token = localStorage.getItem('rc_access_token');
-    if (!token) {
-      setLoading(false);
-      return;
-    }
     try {
-      const { data } = await api.get('/auth/me');
-      setUser(data.user);
+      const { data } = await supabase.auth.getSession();
+      if (data?.session?.user) {
+        const res = await api.get('/auth/me');
+        setUser(res.data.user);
+      } else {
+        setUser(null);
+      }
     } catch {
-      localStorage.removeItem('rc_access_token');
-      localStorage.removeItem('rc_refresh_token');
       setUser(null);
     } finally {
       setLoading(false);
@@ -27,38 +26,72 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     loadSession();
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (session?.user) {
+        api
+          .get('/auth/me')
+          .then((res) => setUser(res.data.user))
+          .catch(() => setUser(null));
+      } else {
+        setUser(null);
+      }
+    });
+    return () => listener?.subscription?.unsubscribe();
   }, []);
 
   const login = async (email, password) => {
-    const { data } = await api.post('/auth/login', { email, password });
-    localStorage.setItem('rc_access_token', data.accessToken);
-    localStorage.setItem('rc_refresh_token', data.refreshToken);
-    setUser(data.user);
-    return data.user;
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) {
+      const err = new Error(error.message);
+      err.response = { data: { message: error.message } };
+      throw err;
+    }
+    const res = await api.get('/auth/me');
+    setUser(res.data.user);
+    return res.data.user;
   };
 
   const register = async (payload) => {
-    const { data } = await api.post('/auth/register', payload);
-    localStorage.setItem('rc_access_token', data.accessToken);
-    localStorage.setItem('rc_refresh_token', data.refreshToken);
-    setUser(data.user);
-    return data.user;
+    const { data, error } = await supabase.auth.signUp({
+      email: payload.email,
+      password: payload.password,
+      options: {
+        data: {
+          full_name: payload.fullName,
+          phone: payload.phone || '',
+          role: payload.role === 'staff' ? 'staff' : 'user',
+          institution_id: payload.institutionId || null,
+        },
+      },
+    });
+    if (error) {
+      const err = new Error(error.message);
+      err.response = { data: { message: error.message } };
+      throw err;
+    }
+    // If email confirmation is disabled, session is immediately active
+    if (data?.session?.user) {
+      const res = await api.get('/auth/me');
+      setUser(res.data.user);
+      return res.data.user;
+    }
+    // Otherwise return a minimal user object so UI informs user cleanly
+    const pendingUser = {
+      fullName: payload.fullName,
+      email: payload.email,
+      role: payload.role === 'staff' ? 'staff' : 'user',
+    };
+    return pendingUser;
   };
 
   const logout = async () => {
-    try {
-      await api.post('/auth/logout');
-    } catch {
-      // ignore
-    }
-    localStorage.removeItem('rc_access_token');
-    localStorage.removeItem('rc_refresh_token');
+    await supabase.auth.signOut();
     setUser(null);
   };
 
   const refreshUser = async () => {
-    const { data } = await api.get('/auth/me');
-    setUser(data.user);
+    const res = await api.get('/auth/me');
+    setUser(res.data.user);
   };
 
   return (

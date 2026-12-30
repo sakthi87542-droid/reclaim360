@@ -1,7 +1,5 @@
 import { createContext, useContext, useEffect, useState } from 'react';
-import { io } from 'socket.io-client';
-import toast from 'react-hot-toast';
-import { api, SOCKET_URL } from '../lib/api';
+import { api } from '../lib/api';
 import { useAuth } from './AuthContext';
 
 const SocketContext = createContext();
@@ -10,14 +8,14 @@ export function SocketProvider({ children }) {
   const { user } = useAuth();
   const [notifications, setNotifications] = useState([]);
   const [unreadCount, setUnreadCount] = useState(0);
-  const [lastUpdate, setLastUpdate] = useState(null);
+  const [lastUpdate] = useState(null);
 
   const fetchNotifications = async () => {
     if (!user) return;
     try {
       const { data } = await api.get('/notifications');
-      setNotifications(data.notifications);
-      setUnreadCount(data.unreadCount);
+      setNotifications(data.notifications || []);
+      setUnreadCount(data.unreadCount || 0);
     } catch {
       // silent
     }
@@ -29,27 +27,7 @@ export function SocketProvider({ children }) {
       setUnreadCount(0);
       return;
     }
-
     fetchNotifications();
-    const token = localStorage.getItem('rc_access_token');
-    const socket = io(SOCKET_URL, {
-      auth: { token },
-      transports: ['websocket', 'polling'],
-    });
-
-    socket.on('notification:new', (notif) => {
-      setNotifications((prev) => [notif, ...prev]);
-      setUnreadCount((c) => c + 1);
-      toast(notif.title, { icon: '🔔' });
-    });
-
-    socket.on('dashboard:update', (payload) => {
-      setLastUpdate(payload);
-    });
-
-    return () => {
-      socket.disconnect();
-    };
   }, [user?._id]);
 
   const markRead = async (id) => {
