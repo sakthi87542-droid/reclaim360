@@ -35,21 +35,21 @@ export function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#080808] text-white px-4 py-12">
+    <div className="min-h-screen flex items-center justify-center bg-[#F4F7FB] dark:bg-[#051324] px-4 py-12">
       <div className="w-full max-w-md space-y-6">
         <div className="text-center">
           <Link to="/" className="inline-block">
-            <Logo light />
+            <Logo />
           </Link>
-          <h1 className="mt-5 font-display text-2xl font-bold text-white">
+          <h1 className="mt-5 text-2xl font-extrabold text-navy-900 dark:text-white">
             Sign in to ReClaim 360
           </h1>
-          <p className="mt-1 text-sm text-[#A6A6A6]">
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             Access your lost property reports, AI matches, and custody tracking.
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="rounded-2xl border border-[#414141] bg-[#242424] p-6 sm:p-8 space-y-4 shadow-soft">
+        <form onSubmit={handleSubmit} className="panel-card p-6 sm:p-8 space-y-4">
           <div>
             <label className="label-text">Email Address</label>
             <input

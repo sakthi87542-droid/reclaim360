@@ -6,7 +6,7 @@ export function ThemeProvider({ children }) {
   const [dark, setDark] = useState(() => {
     const saved = localStorage.getItem('rc_theme');
     if (saved) return saved === 'dark';
-    return true; // Default to Luxury Dark Minimalist theme
+    return false;
   });
 
   useEffect(() => {
