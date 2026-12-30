@@ -5,30 +5,41 @@ export default {
   theme: {
     extend: {
       colors: {
+        lux: {
+          bg: '#0B0B0D',
+          surface: '#202124',
+          card: '#292929',
+          border: '#3A3A3A',
+          grey: '#707070',
+          muted: '#A6A6A6',
+          text: '#FFFFFF',
+          secondary: '#D9D9D9',
+        },
+        // Remap existing semantic tokens so all dashboards harmonize seamlessly
         navy: {
-          950: '#051324',
-          900: '#0A2540',
-          800: '#10325A',
-          700: '#174276',
+          950: '#0B0B0D',
+          900: '#202124',
+          800: '#292929',
+          700: '#3A3A3A',
         },
         electric: {
-          500: '#2563EB',
-          600: '#1D4ED8',
-          400: '#3B82F6',
-          300: '#60A5FA',
+          600: '#FFFFFF',
+          500: '#E5E5E5',
+          400: '#D9D9D9',
+          300: '#A6A6A6',
         },
         cyanaccent: {
-          400: '#22D3EE',
-          500: '#06B6D4',
+          500: '#A6A6A6',
+          400: '#D9D9D9',
         },
       },
       fontFamily: {
         sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
-        soft: '0 8px 30px rgba(10, 37, 64, 0.06)',
-        card: '0 4px 20px rgba(10, 37, 64, 0.05)',
-        glow: '0 10px 35px rgba(37, 99, 235, 0.25)',
+        soft: '0 12px 40px rgba(0, 0, 0, 0.45)',
+        card: '0 4px 24px rgba(0, 0, 0, 0.35)',
+        glow: '0 8px 30px rgba(255, 255, 255, 0.08)',
       },
     },
   },

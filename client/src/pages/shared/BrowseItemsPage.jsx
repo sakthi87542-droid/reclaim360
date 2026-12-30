@@ -155,7 +155,7 @@ export function BrowseItemsPage({ standalone = false }) {
                   <img
                     src={resolveImageUrl(item.images[0].url)}
                     alt={item.itemName}
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-cover lux-img"
                   />
                 ) : (
                   <Package className="h-12 w-12 text-slate-300 dark:text-slate-600" />
