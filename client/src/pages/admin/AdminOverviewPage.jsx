@@ -26,8 +26,7 @@ import { api } from '../../lib/api';
 import { StatCard } from '../../components/ui/StatCard';
 import { useNotifications } from '../../context/SocketContext';
 
-// Cybersecurity Red + White + Graphite chart palette
-const COLORS = ['#E52B0A', '#F2F0EB', '#B9230B', '#A6A6A6', '#707070', '#FF5733', '#414141'];
+const COLORS = ['#FFFFFF', '#D9D9D9', '#A6A6A6', '#707070', '#525252', '#3A3A3A', '#292929'];
 
 export function AdminOverviewPage() {
   const { lastUpdate } = useNotifications();
@@ -55,27 +54,27 @@ export function AdminOverviewPage() {
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <div className="panel-card p-6">
-          <h3 className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#A6A6A6] mb-5">
+          <h3 className="font-display text-xs font-semibold uppercase tracking-[0.14em] text-[#A6A6A6] mb-5">
             Monthly Lost vs Found vs Recovered
           </h3>
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={charts.monthlyTrends}>
-                <CartesianGrid stroke="#414141" strokeDasharray="3 3" strokeOpacity={0.5} />
+                <CartesianGrid stroke="#3A3A3A" strokeDasharray="3 3" strokeOpacity={0.5} />
                 <XAxis dataKey="month" stroke="#A6A6A6" fontSize={11} />
                 <YAxis allowDecimals={false} stroke="#A6A6A6" fontSize={11} />
-                <Tooltip contentStyle={{ backgroundColor: '#242424', borderColor: '#414141', color: '#F2F0EB' }} />
-                <Legend wrapperStyle={{ fontSize: 11, color: '#F2F0EB' }} />
+                <Tooltip contentStyle={{ backgroundColor: '#202124', borderColor: '#3A3A3A', color: '#FFFFFF' }} />
+                <Legend wrapperStyle={{ fontSize: 11, color: '#D9D9D9' }} />
                 <Bar dataKey="lost" name="Lost" fill="#707070" radius={[3, 3, 0, 0]} />
-                <Bar dataKey="found" name="Found" fill="#E52B0A" radius={[3, 3, 0, 0]} />
-                <Bar dataKey="recovered" name="Recovered" fill="#F2F0EB" radius={[3, 3, 0, 0]} />
+                <Bar dataKey="found" name="Found" fill="#A6A6A6" radius={[3, 3, 0, 0]} />
+                <Bar dataKey="recovered" name="Recovered" fill="#FFFFFF" radius={[3, 3, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
         </div>
 
         <div className="panel-card p-6">
-          <h3 className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#A6A6A6] mb-5">
+          <h3 className="font-display text-xs font-semibold uppercase tracking-[0.14em] text-[#A6A6A6] mb-5">
             Item Category Distribution
           </h3>
           <div className="h-64">
@@ -88,33 +87,33 @@ export function AdminOverviewPage() {
                   innerRadius={52}
                   outerRadius={88}
                   paddingAngle={2}
-                  stroke="#080808"
+                  stroke="#0B0B0D"
                 >
                   {charts.categoryDistribution.map((_, idx) => (
                     <Cell key={idx} fill={COLORS[idx % COLORS.length]} />
                   ))}
                 </Pie>
-                <Tooltip contentStyle={{ backgroundColor: '#242424', borderColor: '#414141', color: '#F2F0EB' }} />
-                <Legend wrapperStyle={{ fontSize: 11, color: '#F2F0EB' }} />
+                <Tooltip contentStyle={{ backgroundColor: '#202124', borderColor: '#3A3A3A', color: '#FFFFFF' }} />
+                <Legend wrapperStyle={{ fontSize: 11, color: '#D9D9D9' }} />
               </PieChart>
             </ResponsiveContainer>
           </div>
         </div>
 
         <div className="panel-card p-6 lg:col-span-2">
-          <h3 className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#A6A6A6] mb-5">
+          <h3 className="font-display text-xs font-semibold uppercase tracking-[0.14em] text-[#A6A6A6] mb-5">
             Institution Performance (Found vs Recovered)
           </h3>
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={charts.institutionPerformance}>
-                <CartesianGrid stroke="#414141" strokeDasharray="3 3" strokeOpacity={0.5} />
+                <CartesianGrid stroke="#3A3A3A" strokeDasharray="3 3" strokeOpacity={0.5} />
                 <XAxis dataKey="name" stroke="#A6A6A6" fontSize={11} />
                 <YAxis allowDecimals={false} stroke="#A6A6A6" fontSize={11} />
-                <Tooltip contentStyle={{ backgroundColor: '#242424', borderColor: '#414141', color: '#F2F0EB' }} />
-                <Legend wrapperStyle={{ fontSize: 11, color: '#F2F0EB' }} />
-                <Bar dataKey="found" name="Found Items" fill="#E52B0A" radius={[3, 3, 0, 0]} />
-                <Bar dataKey="recovered" name="Recovered" fill="#F2F0EB" radius={[3, 3, 0, 0]} />
+                <Tooltip contentStyle={{ backgroundColor: '#202124', borderColor: '#3A3A3A', color: '#FFFFFF' }} />
+                <Legend wrapperStyle={{ fontSize: 11, color: '#D9D9D9' }} />
+                <Bar dataKey="found" name="Found Items" fill="#707070" radius={[3, 3, 0, 0]} />
+                <Bar dataKey="recovered" name="Recovered" fill="#FFFFFF" radius={[3, 3, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>

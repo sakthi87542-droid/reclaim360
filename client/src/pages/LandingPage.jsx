@@ -171,24 +171,24 @@ export function LandingPage() {
   ];
 
   return (
-    <div className="full-red-canvas relative min-h-screen w-full text-white overflow-x-clip">
+    <div className="full-dark-canvas relative min-h-screen w-full text-white overflow-x-clip">
       {/* Subtle Full-Bleed Geometric Grid Overlay */}
-      <div className="cyber-grid pointer-events-none fixed inset-0 opacity-30" />
+      <div className="cyber-grid pointer-events-none fixed inset-0 opacity-40" />
 
       {/* Full-Width Transparent Navigation Bar (No Box) */}
-      <header className="sticky top-0 z-40 w-full border-b border-white/20 bg-[#72170F]/45 backdrop-blur-md">
+      <header className="sticky top-0 z-40 w-full border-b border-white/10 bg-[#0B0B0D]/80 backdrop-blur-md">
         <div className="flex h-16 sm:h-20 w-full items-center justify-between px-6 sm:px-10 lg:px-14">
           <Link to="/">
             <Logo light />
           </Link>
 
           <nav className="hidden lg:flex items-center gap-8 text-xs font-semibold uppercase tracking-[0.16em] text-white">
-            <a href="#home" className="relative py-1 transition hover:text-[#1A1010] after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-white after:transition-all hover:after:w-full">Home</a>
-            <a href="#how-it-works" className="relative py-1 transition hover:text-[#1A1010] after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-white after:transition-all hover:after:w-full">How It Works</a>
-            <a href="#features" className="relative py-1 transition hover:text-[#1A1010] after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-white after:transition-all hover:after:w-full">Features</a>
-            <a href="#institutions" className="relative py-1 transition hover:text-[#1A1010] after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-white after:transition-all hover:after:w-full">Institutions</a>
-            <a href="#about" className="relative py-1 transition hover:text-[#1A1010] after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-white after:transition-all hover:after:w-full">About</a>
-            <a href="#contact" className="relative py-1 transition hover:text-[#1A1010] after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-white after:transition-all hover:after:w-full">Contact</a>
+            <a href="#home" className="relative py-1 transition hover:text-[#A6A6A6] after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-white after:transition-all hover:after:w-full">Home</a>
+            <a href="#how-it-works" className="relative py-1 transition hover:text-[#A6A6A6] after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-white after:transition-all hover:after:w-full">How It Works</a>
+            <a href="#features" className="relative py-1 transition hover:text-[#A6A6A6] after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-white after:transition-all hover:after:w-full">Features</a>
+            <a href="#institutions" className="relative py-1 transition hover:text-[#A6A6A6] after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-white after:transition-all hover:after:w-full">Institutions</a>
+            <a href="#about" className="relative py-1 transition hover:text-[#A6A6A6] after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-white after:transition-all hover:after:w-full">About</a>
+            <a href="#contact" className="relative py-1 transition hover:text-[#A6A6A6] after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-white after:transition-all hover:after:w-full">Contact</a>
           </nav>
 
           <div className="hidden lg:flex items-center gap-4">
@@ -200,7 +200,7 @@ export function LandingPage() {
               <>
                 <Link
                   to="/login"
-                  className="px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-white transition hover:text-[#1A1010]"
+                  className="px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-white transition hover:text-[#A6A6A6]"
                 >
                   Login
                 </Link>
@@ -228,7 +228,7 @@ export function LandingPage() {
                 key={l}
                 href={`#${l.toLowerCase().replace(/\s+/g, '-')}`}
                 onClick={() => setMenuOpen(false)}
-                className="block py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-white hover:text-[#FF3B1F]"
+                className="block py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-white hover:text-[#A6A6A6]"
               >
                 {l}
               </a>
@@ -269,7 +269,7 @@ export function LandingPage() {
             <h1 className="mt-5 font-display text-5xl font-bold tracking-[-0.03em] text-white sm:text-6xl lg:text-7xl leading-[1.02]">
               Lost Something?
               <br />
-              <span className="text-[#1A1010]">Let&apos;s Bring It Back.</span>
+              <span className="text-[#A6A6A6]">Let&apos;s Bring It Back.</span>
             </h1>
 
             <p className="mt-6 max-w-2xl text-base sm:text-lg text-white/90 leading-relaxed">
@@ -593,7 +593,7 @@ export function LandingPage() {
                 onChange={(e) => setInstForm({ ...instForm, type: e.target.value })}
               >
                 {INSTITUTION_TYPES.map((t) => (
-                  <option key={t.value} value={t.value} className="bg-[#1A1010] text-white">{t.label}</option>
+                  <option key={t.value} value={t.value} className="bg-[#0B0B0D] text-white">{t.label}</option>
                 ))}
               </select>
             </div>

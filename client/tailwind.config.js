@@ -5,32 +5,31 @@ export default {
   theme: {
     extend: {
       colors: {
-        cyber: {
-          red: '#E52B0A',
-          crimson: '#B9230B',
-          deep: '#080808',
-          main: '#242424',
-          card: '#303030',
-          border: '#414141',
-          text: '#F2F0EB',
+        lux: {
+          bg: '#0B0B0D',
+          surface: '#202124',
+          card: '#292929',
+          border: '#3A3A3A',
+          grey: '#707070',
           muted: '#A6A6A6',
+          text: '#FFFFFF',
+          secondary: '#D9D9D9',
         },
-        // Remap semantic tokens so every dashboard page inherits Red + Black + White
         navy: {
-          950: '#080808',
-          900: '#242424',
-          800: '#303030',
-          700: '#414141',
+          950: '#0B0B0D',
+          900: '#202124',
+          800: '#292929',
+          700: '#3A3A3A',
         },
         electric: {
-          600: '#B9230B',
-          500: '#E52B0A',
-          400: '#FF4B2B',
-          300: '#F2F0EB',
+          600: '#FFFFFF',
+          500: '#E5E5E5',
+          400: '#D9D9D9',
+          300: '#A6A6A6',
         },
         cyanaccent: {
-          500: '#E52B0A',
-          400: '#FF5733',
+          500: '#A6A6A6',
+          400: '#D9D9D9',
         },
       },
       fontFamily: {
@@ -38,9 +37,9 @@ export default {
         display: ['"Space Grotesk"', 'Sora', 'Inter', 'sans-serif'],
       },
       boxShadow: {
-        soft: '0 12px 40px rgba(0, 0, 0, 0.55)',
-        card: '0 6px 24px rgba(0, 0, 0, 0.4)',
-        glow: '0 10px 35px rgba(229, 43, 10, 0.35)',
+        soft: '0 12px 40px rgba(0, 0, 0, 0.5)',
+        card: '0 4px 24px rgba(0, 0, 0, 0.35)',
+        glow: '0 8px 30px rgba(255, 255, 255, 0.08)',
       },
     },
   },
