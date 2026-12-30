@@ -195,7 +195,10 @@ export function LandingPage() {
               </Link>
             ) : (
               <>
-                <Link to="/login" className="btn-secondary text-xs uppercase tracking-[0.12em]">
+                <Link
+                  to="/login"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#414141] bg-transparent px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-all duration-300 hover:border-[#E52B0A] hover:bg-[#E52B0A]/15 hover:text-white"
+                >
                   Login
                 </Link>
                 <Link to="/register" className="btn-primary text-xs uppercase tracking-[0.12em]">
@@ -231,7 +234,12 @@ export function LandingPage() {
                 <Link to={dashboardHome} className="btn-primary w-full">Open Dashboard</Link>
               ) : (
                 <>
-                  <Link to="/login" className="btn-secondary w-full">Login</Link>
+                  <Link
+                    to="/login"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#414141] bg-transparent px-5 py-2.5 text-sm font-semibold tracking-wide text-white transition-all duration-300 hover:border-[#E52B0A] hover:bg-[#E52B0A]/15"
+                  >
+                    Login
+                  </Link>
                   <Link to="/register" className="btn-primary w-full">Get Started</Link>
                 </>
               )}
