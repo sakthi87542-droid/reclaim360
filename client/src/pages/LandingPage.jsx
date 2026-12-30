@@ -171,21 +171,21 @@ export function LandingPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#0B0B0D] text-[#FFFFFF]">
-      {/* Minimal Cinematic Navbar */}
-      <header className="sticky top-0 z-40 border-b border-[#3A3A3A] bg-[#0B0B0D]/90 backdrop-blur-md">
+    <div className="min-h-screen bg-[#080808] text-[#F2F0EB]">
+      {/* Dark Transparent Navigation Bar */}
+      <header className="sticky top-0 z-40 border-b border-[#414141]/80 bg-[#080808]/85 backdrop-blur-md">
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <Link to="/">
             <Logo light />
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-8 text-xs font-medium uppercase tracking-[0.14em] text-[#A6A6A6]">
-            <a href="#home" className="transition hover:text-white">Home</a>
-            <a href="#how-it-works" className="transition hover:text-white">How It Works</a>
-            <a href="#features" className="transition hover:text-white">Features</a>
-            <a href="#institutions" className="transition hover:text-white">Institutions</a>
-            <a href="#about" className="transition hover:text-white">About</a>
-            <a href="#contact" className="transition hover:text-white">Contact</a>
+          <nav className="hidden lg:flex items-center gap-8 text-xs font-semibold uppercase tracking-[0.14em] text-[#F2F0EB]/80">
+            <a href="#home" className="relative py-1 transition hover:text-white after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-[#E52B0A] after:transition-all hover:after:w-full">Home</a>
+            <a href="#how-it-works" className="relative py-1 transition hover:text-white after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-[#E52B0A] after:transition-all hover:after:w-full">How It Works</a>
+            <a href="#features" className="relative py-1 transition hover:text-white after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-[#E52B0A] after:transition-all hover:after:w-full">Features</a>
+            <a href="#institutions" className="relative py-1 transition hover:text-white after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-[#E52B0A] after:transition-all hover:after:w-full">Institutions</a>
+            <a href="#about" className="relative py-1 transition hover:text-white after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-[#E52B0A] after:transition-all hover:after:w-full">About</a>
+            <a href="#contact" className="relative py-1 transition hover:text-white after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-[#E52B0A] after:transition-all hover:after:w-full">Contact</a>
           </nav>
 
           <div className="hidden lg:flex items-center gap-3">
@@ -207,26 +207,26 @@ export function LandingPage() {
 
           <button
             onClick={() => setMenuOpen((o) => !o)}
-            className="rounded-lg border border-[#3A3A3A] p-2 text-[#D9D9D9] lg:hidden"
+            className="rounded-lg border border-[#414141] p-2 text-[#F2F0EB] lg:hidden hover:border-[#E52B0A]"
           >
             {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
 
-        {/* Mobile menu */}
+        {/* Mobile Menu */}
         {menuOpen && (
-          <div className="border-t border-[#3A3A3A] bg-[#202124] px-4 py-5 space-y-3 lg:hidden">
+          <div className="border-t border-[#414141] bg-[#242424] px-4 py-5 space-y-3 lg:hidden">
             {['Home', 'How It Works', 'Features', 'Institutions', 'About', 'Contact'].map((l) => (
               <a
                 key={l}
                 href={`#${l.toLowerCase().replace(/\s+/g, '-')}`}
                 onClick={() => setMenuOpen(false)}
-                className="block py-1.5 text-xs font-medium uppercase tracking-[0.14em] text-[#D9D9D9] hover:text-white"
+                className="block py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#F2F0EB] hover:text-[#E52B0A]"
               >
                 {l}
               </a>
             ))}
-            <div className="flex flex-col gap-2 pt-3 border-t border-[#3A3A3A]">
+            <div className="flex flex-col gap-2 pt-3 border-t border-[#414141]">
               {user ? (
                 <Link to={dashboardHome} className="btn-primary w-full">Open Dashboard</Link>
               ) : (
@@ -240,100 +240,119 @@ export function LandingPage() {
         )}
       </header>
 
-      {/* Hero Section */}
-      <section id="home" className="relative overflow-hidden py-24 sm:py-32">
-        <div
-          className="pointer-events-none absolute inset-0 opacity-20"
-          style={{
-            backgroundImage:
-              'radial-gradient(circle at 20% 20%, rgba(255,255,255,0.12), transparent 45%), radial-gradient(circle at 80% 70%, rgba(166,166,166,0.10), transparent 50%)',
-          }}
-        />
-        <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-16 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="lg:col-span-7"
-          >
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#3A3A3A] bg-[#202124] px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.18em] text-[#D9D9D9]">
-              <Sparkles className="h-3 w-3 text-[#A6A6A6]" />
-              AI-Powered Chain-of-Custody Network
-            </div>
-            <h1 className="mt-8 text-4xl font-light tracking-[-0.03em] text-white sm:text-5xl lg:text-6xl leading-[1.08]">
-              Lost Something?
-              <br />
-              <span className="font-semibold text-[#D9D9D9]">Let&apos;s Bring It Back.</span>
-            </h1>
-            <p className="mt-6 max-w-xl text-base sm:text-lg font-light text-[#A6A6A6] leading-relaxed">
-              An intelligent lost-and-found network connecting belongings with their rightful owners through AI-powered matching, secure verification, and transparent digital tracking.
-            </p>
-            <div className="mt-10 flex flex-wrap gap-3">
-              <Link to={user ? '/dashboard/report-lost' : '/register'} className="btn-primary px-7 py-3.5 text-xs uppercase tracking-[0.14em]">
-                Report Lost Item
-              </Link>
-              <Link to={user ? '/dashboard/report-found' : '/register'} className="btn-navy px-7 py-3.5 text-xs uppercase tracking-[0.14em]">
-                Report Found Item
-              </Link>
-              <Link to={user ? '/dashboard/browse' : '/browse'} className="btn-secondary px-7 py-3.5 text-xs uppercase tracking-[0.14em]">
-                <Search className="h-3.5 w-3.5" /> Explore Platform
-              </Link>
-            </div>
-          </motion.div>
+      {/* Bold Futuristic Red-Orange Cybersecurity Hero Section */}
+      <section id="home" className="relative overflow-hidden bg-[#080808] pt-8 pb-20 sm:pt-12 sm:pb-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="relative overflow-hidden rounded-3xl border border-[#E52B0A]/40 bg-gradient-to-br from-[#E52B0A] via-[#B9230B] to-[#080808] p-8 sm:p-14 lg:p-16 shadow-soft">
+            <div className="cyber-grid pointer-events-none absolute inset-0 opacity-40" />
+            <div
+              className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full blur-3xl"
+              style={{ backgroundColor: 'rgba(255, 255, 255, 0.12)' }}
+            />
+            <div
+              className="pointer-events-none absolute -bottom-24 left-12 h-80 w-80 rounded-full blur-3xl"
+              style={{ backgroundColor: 'rgba(8, 8, 8, 0.65)' }}
+            />
 
-          {/* Architectural Hero Journey Card */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.98 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.65, delay: 0.1 }}
-            className="lg:col-span-5"
-          >
-            <div className="rounded-2xl border border-[#3A3A3A] bg-[#202124] p-7 sm:p-8 space-y-4 shadow-soft">
-              <div className="flex items-center justify-between border-b border-[#3A3A3A] pb-4">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#A6A6A6]">
-                  Chain-of-Custody Journey
-                </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#3A3A3A] bg-[#292929] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-white">
-                  <span className="h-1.5 w-1.5 rounded-full bg-white" />
-                  Audit Verified
-                </span>
-              </div>
+            <div className="relative grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+              <motion.div
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55 }}
+                className="lg:col-span-7"
+              >
+                <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#080808]/40 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#F2F0EB] backdrop-blur">
+                  <ShieldCheck className="h-3.5 w-3.5 text-white" />
+                  AI-Powered Chain-of-Custody Network
+                </div>
 
-              {[
-                { label: 'Item Discovered & Tagged', sub: 'Central Library 2nd Floor · 17:10', icon: Upload },
-                { label: 'AI Match Recommended', sub: '92% attribute & description match', icon: Sparkles },
-                { label: 'Ownership Verified', sub: 'Private security Q&A approved by staff', icon: ShieldCheck },
-                { label: 'QR Handover Complete', sub: 'One-time token invalidated on pickup', icon: CheckCircle2 },
-              ].map((step, i) => {
-                const Icon = step.icon;
-                return (
-                  <div
-                    key={step.label}
-                    className="flex items-center gap-4 rounded-xl border border-[#3A3A3A] bg-[#292929] p-4 transition-colors duration-300 hover:border-[#707070]"
+                <h1 className="mt-7 font-display text-4xl font-bold tracking-[-0.03em] text-white sm:text-5xl lg:text-6xl leading-[1.05]">
+                  Lost Something?
+                  <br />
+                  Let&apos;s Bring It Back.
+                </h1>
+
+                <p className="mt-6 max-w-xl text-base sm:text-lg text-[#F2F0EB]/90 leading-relaxed">
+                  An intelligent lost-and-found security network connecting belongings with their rightful owners through AI-powered matching, encrypted verification, and tamper-evident digital custody tracking.
+                </p>
+
+                <div className="mt-9 flex flex-wrap gap-3">
+                  <Link
+                    to={user ? '/dashboard/report-lost' : '/register'}
+                    className="btn-white text-xs uppercase tracking-[0.14em]"
                   >
-                    <div
-                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border ${
-                        i === 3
-                          ? 'border-white bg-white text-[#0B0B0D]'
-                          : 'border-[#3A3A3A] bg-[#0B0B0D] text-[#D9D9D9]'
-                      }`}
-                    >
-                      <Icon className="h-4 w-4" strokeWidth={1.6} />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <p className="text-sm font-medium text-white">{step.label}</p>
-                      <p className="text-xs text-[#A6A6A6] truncate">{step.sub}</p>
-                    </div>
+                    Report Lost Item <ArrowRight className="h-4 w-4" />
+                  </Link>
+                  <Link
+                    to={user ? '/dashboard/report-found' : '/register'}
+                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/35 bg-[#080808]/60 px-6 py-3 text-xs font-bold uppercase tracking-[0.14em] text-white backdrop-blur transition hover:border-white hover:bg-[#080808]"
+                  >
+                    Report Found Item
+                  </Link>
+                  <Link
+                    to={user ? '/dashboard/browse' : '/browse'}
+                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/25 bg-transparent px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#F2F0EB] transition hover:bg-white/10"
+                  >
+                    <Search className="h-3.5 w-3.5" /> Explore
+                  </Link>
+                </div>
+              </motion.div>
+
+              {/* Futuristic Recovery Status Panel */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.97 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.6, delay: 0.1 }}
+                className="lg:col-span-5"
+              >
+                <div className="rounded-2xl border border-white/20 bg-[#080808]/85 p-6 sm:p-7 backdrop-blur-xl shadow-2xl space-y-3.5">
+                  <div className="flex items-center justify-between border-b border-[#414141] pb-3.5">
+                    <span className="font-display text-[11px] font-bold uppercase tracking-[0.18em] text-[#A6A6A6]">
+                      Live Custody Telemetry
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E52B0A]/60 bg-[#E52B0A]/20 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#E52B0A] animate-pulse" />
+                      Verified
+                    </span>
                   </div>
-                );
-              })}
+
+                  {[
+                    { label: 'Item Discovered & Tagged', sub: 'Central Library 2nd Floor · 17:10', icon: Upload },
+                    { label: 'AI Match Recommended', sub: '92% attribute & description match', icon: Sparkles },
+                    { label: 'Ownership Verified', sub: 'Private security Q&A approved', icon: ShieldCheck },
+                    { label: 'QR Handover Complete', sub: 'One-time token invalidated', icon: CheckCircle2 },
+                  ].map((step, i) => {
+                    const Icon = step.icon;
+                    return (
+                      <div
+                        key={step.label}
+                        className="flex items-center gap-3.5 rounded-xl border border-[#414141] bg-[#242424]/90 p-3.5 transition hover:border-[#E52B0A]/70"
+                      >
+                        <div
+                          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border ${
+                            i === 3
+                              ? 'border-[#E52B0A] bg-[#E52B0A] text-white'
+                              : 'border-[#414141] bg-[#080808] text-[#E52B0A]'
+                          }`}
+                        >
+                          <Icon className="h-4 w-4" strokeWidth={1.8} />
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <p className="text-xs font-bold text-[#F2F0EB]">{step.label}</p>
+                          <p className="text-[11px] text-[#A6A6A6] truncate">{step.sub}</p>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </motion.div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
       {/* Dynamic Statistics */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-24">
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-20">
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
           {[
             { label: 'Total Items Reported', value: stats.totalItemsReported },
@@ -343,12 +362,13 @@ export function LandingPage() {
           ].map((s) => (
             <div
               key={s.label}
-              className="rounded-2xl border border-[#3A3A3A] bg-[#202124] p-7 text-center transition-colors duration-300 hover:border-[#707070]"
+              className="relative overflow-hidden rounded-2xl border border-[#414141] bg-[#242424] p-7 text-center transition hover:border-[#E52B0A]/70"
             >
-              <p className="text-3xl sm:text-4xl font-light tracking-tight text-white">
+              <div className="absolute inset-x-0 top-0 h-[2px] bg-[#E52B0A]" />
+              <p className="font-display text-3xl sm:text-4xl font-bold text-[#F2F0EB]">
                 {s.value}
               </p>
-              <p className="mt-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[#A6A6A6]">
+              <p className="mt-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#A6A6A6]">
                 {s.label}
               </p>
             </div>
@@ -357,14 +377,15 @@ export function LandingPage() {
       </section>
 
       {/* How It Works */}
-      <section id="how-it-works" className="border-y border-[#3A3A3A] bg-[#202124] py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section id="how-it-works" className="relative border-y border-[#414141] bg-[#242424] py-24">
+        <div className="cyber-grid pointer-events-none absolute inset-0 opacity-25" />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#A6A6A6]">
+            <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#E52B0A]">
               How It Works
             </span>
-            <h2 className="mt-3 text-3xl font-light tracking-tight text-white sm:text-4xl">
-              Four Steps to <span className="font-semibold">Verified Recovery</span>
+            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#F2F0EB] sm:text-4xl">
+              Four Steps to Verified Recovery
             </h2>
           </div>
 
@@ -374,18 +395,18 @@ export function LandingPage() {
               return (
                 <div
                   key={step.num}
-                  className="rounded-2xl border border-[#3A3A3A] bg-[#292929] p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#707070]"
+                  className="rounded-2xl border border-[#414141] bg-[#303030] p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#E52B0A]"
                 >
                   <div className="flex items-center justify-between">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-lg border border-[#3A3A3A] bg-[#0B0B0D] text-white">
-                      <Icon className="h-5 w-5" strokeWidth={1.5} />
+                    <div className="flex h-11 w-11 items-center justify-center rounded-lg border border-[#E52B0A]/40 bg-[#080808] text-[#E52B0A]">
+                      <Icon className="h-5 w-5" strokeWidth={1.75} />
                     </div>
-                    <span className="text-2xl font-light tracking-widest text-[#707070]">{step.num}</span>
+                    <span className="font-display text-2xl font-bold tracking-widest text-[#E52B0A]/50">{step.num}</span>
                   </div>
-                  <h3 className="mt-6 text-sm font-semibold uppercase tracking-[0.16em] text-white">
+                  <h3 className="mt-6 font-display text-sm font-bold uppercase tracking-[0.16em] text-[#F2F0EB]">
                     {step.title}
                   </h3>
-                  <p className="mt-2.5 text-sm font-light text-[#D9D9D9] leading-relaxed">{step.desc}</p>
+                  <p className="mt-2.5 text-sm text-[#A6A6A6] leading-relaxed">{step.desc}</p>
                 </div>
               );
             })}
@@ -396,11 +417,11 @@ export function LandingPage() {
       {/* Main Features */}
       <section id="features" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-24">
         <div className="text-center max-w-2xl mx-auto">
-          <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#A6A6A6]">
-            Platform Capabilities
+          <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#E52B0A]">
+            Security & Capabilities
           </span>
-          <h2 className="mt-3 text-3xl font-light tracking-tight text-white sm:text-4xl">
-            Engineered for <span className="font-semibold">Precision & Trust</span>
+          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#F2F0EB] sm:text-4xl">
+            Engineered for Trust, Speed & Control
           </h2>
         </div>
 
@@ -410,13 +431,13 @@ export function LandingPage() {
             return (
               <div
                 key={f.title}
-                className="rounded-2xl border border-[#3A3A3A] bg-[#202124] p-6 transition-all duration-300 hover:border-[#707070] hover:bg-[#292929]"
+                className="rounded-2xl border border-[#414141] bg-[#242424] p-6 transition-all duration-300 hover:border-[#E52B0A] hover:bg-[#303030]"
               >
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#3A3A3A] bg-[#0B0B0D] text-[#D9D9D9]">
-                  <Icon className="h-4.5 w-4.5" strokeWidth={1.5} />
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#E52B0A]/30 bg-[#E52B0A]/10 text-[#E52B0A]">
+                  <Icon className="h-4.5 w-4.5" strokeWidth={1.75} />
                 </div>
-                <h3 className="mt-5 text-sm font-semibold tracking-wide text-white">{f.title}</h3>
-                <p className="mt-2 text-xs font-light text-[#A6A6A6] leading-relaxed">{f.desc}</p>
+                <h3 className="mt-5 font-display text-sm font-bold text-[#F2F0EB]">{f.title}</h3>
+                <p className="mt-2 text-xs text-[#A6A6A6] leading-relaxed">{f.desc}</p>
               </div>
             );
           })}
@@ -425,21 +446,28 @@ export function LandingPage() {
 
       {/* Institutions Section */}
       <section id="institutions" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-24">
-        <div className="rounded-3xl border border-[#3A3A3A] bg-[#202124] p-8 sm:p-14 shadow-soft">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 items-center">
+        <div
+          className="relative overflow-hidden rounded-3xl border border-[#E52B0A]/40 bg-[#242424] p-8 sm:p-14 shadow-soft"
+          style={{
+            backgroundImage:
+              'linear-gradient(135deg, rgba(185, 35, 11, 0.22) 0%, rgba(8, 8, 8, 0.92) 65%)',
+          }}
+        >
+          <div className="cyber-grid pointer-events-none absolute inset-0 opacity-20" />
+          <div className="relative grid grid-cols-1 gap-12 lg:grid-cols-12 items-center">
             <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#3A3A3A] bg-[#292929] px-3.5 py-1 text-[11px] font-medium uppercase tracking-[0.16em] text-[#D9D9D9]">
-                <Building2 className="h-3.5 w-3.5 text-[#A6A6A6]" /> For Institutions
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#E52B0A]/50 bg-[#080808]/60 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-[#FF785A]">
+                <Building2 className="h-3.5 w-3.5" /> For Institutions
               </div>
-              <h2 className="mt-5 text-3xl font-light tracking-tight text-white sm:text-4xl">
-                Modernise Lost Property Operations <span className="font-semibold">Across Every Campus</span>
+              <h2 className="mt-5 font-display text-3xl font-bold tracking-tight text-[#F2F0EB] sm:text-4xl">
+                Modernise Lost Property Operations Across Every Campus & Hub
               </h2>
-              <p className="mt-4 text-sm sm:text-base font-light text-[#D9D9D9] leading-relaxed">
+              <p className="mt-4 text-sm sm:text-base text-[#A6A6A6] leading-relaxed">
                 Universities, colleges, corporate offices, hospitals, and transport hubs use ReClaim 360 to manage intake inventory, review confidential ownership claims, log tamper-evident custody transfers, and coordinate inter-institution handovers.
               </p>
               <button
                 onClick={() => setInstModalOpen(true)}
-                className="btn-primary mt-8 px-7 py-3.5 text-xs uppercase tracking-[0.14em]"
+                className="btn-white mt-8 text-xs uppercase tracking-[0.14em]"
               >
                 Register Your Institution <ArrowRight className="h-3.5 w-3.5" />
               </button>
@@ -448,10 +476,10 @@ export function LandingPage() {
               {['Universities & Colleges', 'Corporate Offices', 'Transport Hubs', 'Public Venues'].map((t) => (
                 <div
                   key={t}
-                  className="rounded-2xl border border-[#3A3A3A] bg-[#292929] p-6 transition-colors duration-300 hover:border-[#707070]"
+                  className="rounded-2xl border border-[#414141] bg-[#080808]/80 p-6 transition hover:border-[#E52B0A]"
                 >
-                  <CheckCircle2 className="h-5 w-5 text-[#D9D9D9]" strokeWidth={1.5} />
-                  <p className="mt-4 text-sm font-medium text-white">{t}</p>
+                  <CheckCircle2 className="h-5 w-5 text-[#E52B0A]" strokeWidth={1.8} />
+                  <p className="mt-4 font-display text-sm font-bold text-[#F2F0EB]">{t}</p>
                 </div>
               ))}
             </div>
@@ -460,27 +488,27 @@ export function LandingPage() {
       </section>
 
       {/* About & Contact */}
-      <section id="about" className="border-t border-[#3A3A3A] bg-[#202124] py-24">
+      <section id="about" className="border-t border-[#414141] bg-[#242424] py-24">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-14 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-5">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#A6A6A6]">
+            <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#E52B0A]">
               About ReClaim 360
             </span>
-            <h2 className="mt-3 text-3xl font-light tracking-tight text-white">
-              Accountability From <span className="font-semibold">Discovery to Handover</span>
+            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#F2F0EB]">
+              Accountability From Discovery to Handover
             </h2>
-            <p className="mt-5 text-sm font-light text-[#D9D9D9] leading-relaxed">
+            <p className="mt-5 text-sm text-[#A6A6A6] leading-relaxed">
               ReClaim 360 replaces fragmented paper logbooks and unverified messaging threads with a unified, auditable digital network. Every custody event carries a server-generated timestamp, unique event ID, and SHA-256 hash link.
             </p>
-            <div className="mt-7 space-y-3 text-sm font-light text-[#D9D9D9]">
+            <div className="mt-7 space-y-3 text-sm text-[#F2F0EB]/90">
               <p className="flex items-center gap-2.5">
-                <CheckCircle2 className="h-4 w-4 text-[#A6A6A6]" strokeWidth={1.6} /> AI recommends matches — humans verify ownership
+                <CheckCircle2 className="h-4 w-4 text-[#E52B0A]" strokeWidth={2} /> AI recommends matches — humans verify ownership
               </p>
               <p className="flex items-center gap-2.5">
-                <CheckCircle2 className="h-4 w-4 text-[#A6A6A6]" strokeWidth={1.6} /> Append-only digital chain of custody
+                <CheckCircle2 className="h-4 w-4 text-[#E52B0A]" strokeWidth={2} /> Append-only digital chain of custody
               </p>
               <p className="flex items-center gap-2.5">
-                <CheckCircle2 className="h-4 w-4 text-[#A6A6A6]" strokeWidth={1.6} /> Multi-institution role-based access control
+                <CheckCircle2 className="h-4 w-4 text-[#E52B0A]" strokeWidth={2} /> Multi-institution role-based access control
               </p>
             </div>
           </div>
@@ -488,9 +516,9 @@ export function LandingPage() {
           <div id="contact" className="lg:col-span-7">
             <form
               onSubmit={handleContactSubmit}
-              className="rounded-2xl border border-[#3A3A3A] bg-[#292929] p-7 sm:p-9 space-y-5"
+              className="rounded-2xl border border-[#414141] bg-[#303030] p-7 sm:p-9 space-y-5"
             >
-              <h3 className="text-sm font-semibold uppercase tracking-[0.16em] text-white">Contact Us</h3>
+              <h3 className="font-display text-sm font-bold uppercase tracking-[0.16em] text-[#F2F0EB]">Contact Us</h3>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <label className="label-text">Your Name</label>
@@ -543,29 +571,35 @@ export function LandingPage() {
       </section>
 
       {/* Final CTA */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-28 text-center">
-        <h2 className="text-3xl font-light tracking-tight text-white sm:text-5xl">
-          Every Lost Item Deserves a <span className="font-semibold">Second Chance.</span>
-        </h2>
-        <p className="mt-4 text-sm sm:text-base font-light text-[#A6A6A6]">
-          Join the ReClaim 360 network and recover belongings faster with complete transparency.
-        </p>
-        <div className="mt-10">
-          <Link to="/register" className="btn-primary px-9 py-4 text-xs uppercase tracking-[0.16em]">
-            Start Your Recovery Journey <ArrowRight className="h-4 w-4" />
-          </Link>
+      <section className="relative overflow-hidden bg-[#080808] py-28 text-center">
+        <div
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-64 opacity-40 blur-3xl"
+          style={{ background: 'radial-gradient(circle, rgba(229, 43, 10, 0.35), transparent 70%)' }}
+        />
+        <div className="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <h2 className="font-display text-3xl font-bold tracking-tight text-[#F2F0EB] sm:text-5xl">
+            Every Lost Item Deserves a Second Chance.
+          </h2>
+          <p className="mt-4 text-sm sm:text-base text-[#A6A6A6]">
+            Join the ReClaim 360 network and recover belongings faster with complete transparency.
+          </p>
+          <div className="mt-10">
+            <Link to="/register" className="btn-primary px-9 py-4 text-xs uppercase tracking-[0.16em]">
+              Start Your Recovery Journey <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-[#3A3A3A] bg-[#0B0B0D] py-12">
+      <footer className="border-t border-[#414141] bg-[#080808] py-12">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 sm:flex-row sm:px-6 lg:px-8">
           <Logo light size="sm" />
-          <div className="flex flex-wrap justify-center gap-7 text-[11px] font-medium uppercase tracking-[0.14em] text-[#A6A6A6]">
-            <a href="#about" className="hover:text-white transition">About</a>
-            <a href="#features" className="hover:text-white transition">Features</a>
-            <a href="#how-it-works" className="hover:text-white transition">How It Works</a>
-            <a href="#contact" className="hover:text-white transition">Contact</a>
+          <div className="flex flex-wrap justify-center gap-7 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#A6A6A6]">
+            <a href="#about" className="hover:text-[#E52B0A] transition">About</a>
+            <a href="#features" className="hover:text-[#E52B0A] transition">Features</a>
+            <a href="#how-it-works" className="hover:text-[#E52B0A] transition">How It Works</a>
+            <a href="#contact" className="hover:text-[#E52B0A] transition">Contact</a>
             <span className="cursor-default text-[#707070]">Privacy Policy</span>
             <span className="cursor-default text-[#707070]">Terms</span>
           </div>
